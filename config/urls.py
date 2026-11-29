@@ -16,8 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from time_tracker import views
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    #path('', include('Time'))
+    path('api/hello/', views.hello_world),
 ]
