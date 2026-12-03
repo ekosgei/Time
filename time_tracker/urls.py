@@ -1,4 +1,5 @@
 # Determines which endpoint receives the request.
+
 from django.urls import path
 from .views import ActivityView
 from .views import ActivityListView
