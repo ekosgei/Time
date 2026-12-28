@@ -4,3 +4,7 @@ from rest_framework.response import Response
 @api_view(['GET'])
 def hello_world(request):
     return Response({"message": "Hello, world!"})
+
+@api_view(['GET'])
+def get_sessions(request, username, activity_id):
+    
