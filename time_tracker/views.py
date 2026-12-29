@@ -14,6 +14,7 @@ class ActivityListView(APIView):
         activities = TimeActivity.objects.filter(user=user)
         serializer = TimeActivitySerializer(activities, many=True)
         return Response(serializer.data,status=status.HTTP_200_OK)
+    
     def post(self, request, username):
         user = User.objects.get(username=username)
         serializer = TimeActivitySerializer(data=request.data)
