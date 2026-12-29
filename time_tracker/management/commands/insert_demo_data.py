@@ -8,6 +8,7 @@ from datetime import datetime as dt
 import json
 import questionary
 import argparse
+import os
 
 # run python manage.py insert_demo_data --help to print the help messages
 # NOTE: please run 'python manage.py insert_demo_data -- [arguments]'. The -- is very important. Leaving it out becomes a matter of national security. 
@@ -62,11 +63,13 @@ Examples:
             self.create_activity()
         elif first == "-c" and second == "-s":
             self.create_session()
+        elif first == "-d":
+            self.delete_db()
         else:
             self.stdout.write("Invalid sequence of arguments.")
 
     def load_activities(self):
-        with open("/demo_json/demo_data_activity.json", "r") as file:
+        with open("time_tracker/management/commands/demo_json/demo_data_activity.json", "r") as file:
             data = json.load(file)
             activity_serializer = TimeActivitySerializer(data=data, many=True)
             # ensure that the json entries are valid time activities 
@@ -74,7 +77,7 @@ Examples:
             activity_serializer.save()
         
     def load_sessions(self):
-        with open("/demo_json/demo_data_session.json", "r") as file:
+        with open("time_tracker/management/commands/demo_json/demo_data_session.json", "r") as file:
             data = json.load(file)
             activity_serializer = TimeSessionSerializer(data=data, many=True)
             # ensure that the json entries are valid time activities 
@@ -159,6 +162,20 @@ Examples:
         self.stdout.write("Here are some id options and their corresponding activity if you don't have one in mind.")
         for activity in TimeActivity.objects.all():
             self.stdout.write(f"{activity.pk} -> {activity.activity_name}")
+    
+    def delete_db(self):
+        
+        form = questionary.form(
+            verdict=questionary.text(
+                "This action will delete all activities and sessions in the db. Are you sure you want to continue. Enter 'y' or 'n'"
+            )
+        ).ask()
+
+        if form["verdict"] == "y":
+            TimeSession.objects.all().delete()
+            self.stdout.write("Sessions deleted successfully")
+            TimeActivity.objects.all().delete()
+            self.stdout.write("Activities deleted successfully")
 
 
 
