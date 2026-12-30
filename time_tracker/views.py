@@ -24,8 +24,6 @@ class ActivityListView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
 
-
-
 class ActivityView(APIView):
     def get(self, request, username, activity_id):
         user = User.objects.get(username=username)
